@@ -1,3 +1,5 @@
+import csv
+
 class Expense:
     def __init__(self,amount,category,date,note):
         self.amount = amount
@@ -13,11 +15,32 @@ def total_expenses(expenses):
         total += expense.amount
     return total
 
+def save_expenses(expenses, filename):
+    with open(filename, "w", newline="") as f:
+        writer = csv.writer(f)
+        for expense in expenses:
+            writer.writerow([expense.amount, expense.category, expense.date, expense.note])
 
-a = Expense(140, "Food","2026-12-08", "lunch" )
-b = Expense(200, "Food","2026-12-08", "lunch" )
-c = Expense(150, "Food","2026-12-08", "lunch" )
-d =[a, b, c]
-for i in d:
-    print(i)
-print(total_expenses(d))
+
+def load_expenses(filename):
+    result = []
+    with open(filename, "r" , newline="") as f:
+        reader = csv.reader(f)
+        for row in reader:
+            expense = Expense(float(row[0]), row[1], row[2], row[3])
+            result.append(expense)
+
+        return result
+
+
+
+if __name__ == "__main__":            
+    a = Expense(140, "Food","2026-12-08", "lunch" )
+    b = Expense(200, "Food","2026-12-08", "lunch" )
+    c = Expense(150, "Food","2026-12-08", "lunch" )
+    d =[a, b, c]
+    print(total_expenses(load_expenses("expenses.csv")))
+    for i in d:
+        print(i)
+    print(total_expenses(d))
+    save_expenses(d, "expenses.csv")
