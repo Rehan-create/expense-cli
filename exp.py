@@ -24,13 +24,16 @@ def save_expenses(expenses, filename):
 
 def load_expenses(filename):
     result = []
-    with open(filename, "r" , newline="") as f:
-        reader = csv.reader(f)
-        for row in reader:
-            expense = Expense(float(row[0]), row[1], row[2], row[3])
-            result.append(expense)
+    try:
+        with open(filename, "r", newline="") as f:
+            reader = csv.reader(f)
+            for row in reader:
+                expense = Expense(float(row[0]), row[1], row[2], row[3])
+                result.append(expense)
+    except FileNotFoundError:
+        pass
+    return result
 
-        return result
 def total_by_category(expenses, category):
     total = 0
     for expense in expenses:
@@ -52,3 +55,4 @@ if __name__ == "__main__":
     print(total_expenses(d))
 print(total_by_category(d, "Food"))
 print(total_by_category(d, "Travel"))   
+print(load_expenses("nothing.csv"))
