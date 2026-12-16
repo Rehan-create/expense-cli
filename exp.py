@@ -31,16 +31,24 @@ def load_expenses(filename):
             result.append(expense)
 
         return result
+def total_by_category(expenses, category):
+    total = 0
+    for expense in expenses:
+        if expense.category ==category :
+            total += expense.amount
+    return total
 
 
 
 if __name__ == "__main__":            
     a = Expense(140, "Food","2026-12-08", "lunch" )
-    b = Expense(200, "Food","2026-12-08", "lunch" )
+    b = Expense(200, "Travel","2026-12-08", "lunch" )
     c = Expense(150, "Food","2026-12-08", "lunch" )
     d =[a, b, c]
+    save_expenses(d, "expenses.csv")
     print(total_expenses(load_expenses("expenses.csv")))
     for i in d:
         print(i)
     print(total_expenses(d))
-    save_expenses(d, "expenses.csv")
+print(total_by_category(d, "Food"))
+print(total_by_category(d, "Travel"))   
