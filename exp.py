@@ -50,9 +50,9 @@ if __name__ == "__main__":
     d =[a, b, c]
     save_expenses(d, "expenses.csv")
     print(total_expenses(load_expenses("expenses.csv")))
+    print(total_by_category(d, "Food"))
+    print(total_by_category(d, "Travel"))  
     for i in d:
         print(i)
     print(total_expenses(d))
-print(total_by_category(d, "Food"))
-print(total_by_category(d, "Travel"))   
-print(load_expenses("nothing.csv"))
+ 
