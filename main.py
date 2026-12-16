@@ -1,19 +1,44 @@
 from exp import Expense, load_expenses, save_expenses, total_expenses, total_by_category
 
 
-# load expenses from "expenses.csv" into a list called expenses
+
 expenses = load_expenses("expenses.csv")
 while True:
-#     print the 4 menu lines
+
     print("1) Add expense")
     print("2) List expenses")
     print("3) Total per category")
     print("4) Quit")
-#     ask for the choice
+
     choice = input("Choose: ")
-#     if the choice is "4": stop the loop
+
     if choice == "4":
         break
-#     otherwise: print "Not built yet"
+    elif choice == "1":
+        amt_inp = float(input("Amount: "))
+        category_inp = input("category: ").strip().title()
+        date_inp = input("Date: ")
+        note_inp = input("note: ")
+        expense = Expense( amt_inp, category_inp,  date_inp, note_inp)
+        expenses.append(expense)
+        save_expenses(expenses, "expenses.csv")
+        print("Saved")
+
+    elif choice == "2":
+        if len(expenses) == 0:
+            print("No expenses yet")
+        else:
+            for expense in expenses:
+                print(expense.amount,expense.category, expense.date, expense.note)
+            
+    elif choice == "3":
+        ask_category = input("Which category?: ").strip().title()
+        total_by_category(expenses, ask_category)
+        result =  total_by_category(expenses, ask_category)
+        print("Total:", result)
+    # ask for a category (use .strip().title() like before)
+    # call total_by_category(expenses, that category)
+    # print the result
+
     else:
         print("Not built yet")
