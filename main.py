@@ -15,7 +15,15 @@ while True:
     if choice == "4":
         break
     elif choice == "1":
-        amt_inp = float(input("Amount: "))
+        while True:
+            try:
+                amt_inp = float(input("Amount: "))>0
+                if amt_inp>0:
+                    break
+                else:
+                    print("Enter value greater than 0")
+            except ValueError:
+                print("Invlaid Input")
         category_inp = input("category: ").strip().title()
         date_inp = input("Date: ")
         note_inp = input("note: ")
